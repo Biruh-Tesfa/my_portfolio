@@ -287,13 +287,13 @@ export default function Home() {
             <ScrollReveal direction="right" delay={100}>
               <h2 className="mb-4 text-3xl font-black tracking-tight sm:text-4xl">Who I Am</h2>
               <p className="mb-4 text-zinc-600 dark:text-zinc-300">
-                I&apos;m a passionate full-stack developer with a love for clean code and intuitive interfaces. I focus on building things that are fast, reliable, and a pleasure to use.
+                I&apos;m Biruh Tesfa — a full-stack developer based in Ethiopia with an engineering background and a focus on building fast, resilient web and mobile applications. From designing relational schemas in PostgreSQL and MySQL to shipping full-stack Next.js, React, and React Native apps, I build software that holds up under real-world use.
               </p>
-              <p className="mb-6 text-zinc-500 dark:text-zinc-400">
-                When I&apos;m not coding I&apos;m probably exploring new technologies, contributing to open source, or making coffee.
+              <p className="mb-6 text-zinc-600 dark:text-zinc-300">
+                My approach is grounded in clean architecture and practical intelligence: pairing type-safe TypeScript back ends and smooth authentication flows with applied AI features that make complex tools intuitive. Outside of shipping products, I actively contribute to open-source repositories and explore emerging developer workflows.
               </p>
               <div className="mb-6 flex flex-wrap gap-6">
-                {[{ value: '3+', label: 'Years Experience' }, { value: '20+', label: 'Projects Shipped' }, { value: '10+', label: 'Happy Clients' }].map((s) => (
+                {[{ value: '1+', label: 'Years Experience' }, { value: '6+', label: 'Projects Shipped' }, { value: '2', label: 'Production Stacks' }].map((s) => (
                   <div key={s.label}>
                     <div className="text-2xl font-black text-hope-600 dark:text-hope-400">{s.value}</div>
                     <div className="text-xs text-zinc-500">{s.label}</div>

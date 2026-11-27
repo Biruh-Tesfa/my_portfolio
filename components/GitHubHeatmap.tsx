@@ -71,7 +71,12 @@ export default function GitHubHeatmap({ username }: { username: string }) {
   const [error, setError]     = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const [source, setSource] = useState<ContributionSource | null>(null);
-  const [tooltip, setTooltip] = useState<{ text: string; x: number; y: number } | null>(null);
+  const [tooltip, setTooltip] = useState<{
+    text: string;
+    x: number;
+    y: number;
+    placement: 'above' | 'below';
+  } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -109,6 +114,26 @@ export default function GitHubHeatmap({ username }: { username: string }) {
   const grid   = buildGrid(days);
   const total  = days.reduce((s, d) => s + d.count, 0);
   const labels = monthLabels(grid);
+
+  const showTooltip = (day: DayData, element: HTMLElement) => {
+    const rect = element.getBoundingClientRect();
+    const date = new Intl.DateTimeFormat(undefined, {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(`${day.date}T00:00:00Z`));
+    const x = Math.max(120, Math.min(rect.left + rect.width / 2, window.innerWidth - 120));
+    const placement = rect.top < 44 ? 'below' : 'above';
+
+    setTooltip({
+      text: `${day.count} contribution${day.count !== 1 ? 's' : ''} on ${date}`,
+      x,
+      y: placement === 'above' ? rect.top - 6 : rect.bottom + 6,
+      placement,
+    });
+  };
 
   return (
     <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
@@ -181,14 +206,11 @@ export default function GitHubHeatmap({ username }: { username: string }) {
                     {week.days.map((day) => (
                       <div
                         key={day.date}
+                        title={`${day.count} contribution${day.count !== 1 ? 's' : ''} on ${day.date}`}
+                        aria-label={`${day.count} contribution${day.count !== 1 ? 's' : ''} on ${day.date}`}
                         className={`h-[11px] w-[11px] cursor-pointer rounded-[2px] transition-opacity hover:opacity-80 ${countColor(day.count)}`}
                         onMouseEnter={(e) => {
-                          const r = (e.target as HTMLElement).getBoundingClientRect();
-                          setTooltip({
-                            text: `${day.count} contribution${day.count !== 1 ? 's' : ''} on ${day.date}`,
-                            x: r.left + window.scrollX,
-                            y: r.top + window.scrollY - 30,
-                          });
+                          showTooltip(day, e.currentTarget);
                         }}
                         onMouseLeave={() => setTooltip(null)}
                       />
@@ -212,7 +234,11 @@ export default function GitHubHeatmap({ username }: { username: string }) {
 
       {tooltip && (
         <div className="pointer-events-none fixed z-50 rounded-lg bg-zinc-900 px-2.5 py-1.5 text-xs text-white shadow-lg dark:bg-zinc-700"
-          style={{ left: tooltip.x, top: tooltip.y, transform: 'translateX(-50%)' }}>
+          style={{
+            left: tooltip.x,
+            top: tooltip.y,
+            transform: tooltip.placement === 'above' ? 'translate(-50%, -100%)' : 'translateX(-50%)',
+          }}>
           {tooltip.text}
         </div>
       )}
