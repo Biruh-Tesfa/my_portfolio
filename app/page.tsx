@@ -54,6 +54,8 @@ const projects: Project[] = [
   },
 ];
 
+const SHOW_EXPERIENCE = false;
+
 const experience = [
   { role: 'Senior Full-Stack Developer', company: 'Company Name', period: '2023 – Present', desc: 'Led development of a customer-facing platform serving 50k+ users. Reduced load time by 40% through code splitting and edge caching.' },
   { role: 'Full-Stack Developer', company: 'Agency Name', period: '2021 – 2023', desc: 'Built and maintained 10+ client projects. Introduced TypeScript and automated testing that cut production bugs by 60%.' },
@@ -142,9 +144,9 @@ const skills = [
 ];
 
 const blogPreviews = [
-  { slug: 'why-i-use-nextjs',  title: 'Why I Reach for Next.js on Every New Project', date: '2025-10-12', readTime: '4 min read', tags: ['Next.js', 'Architecture'], excerpt: "After building dozens of projects across different frameworks, I keep coming back to Next.js. Here's the honest reasoning." },
-  { slug: 'fixing-n-plus-one', title: 'How I Fixed a Silent N+1 Query Killing Our API',  date: '2025-08-28', readTime: '6 min read', tags: ['PostgreSQL', 'Performance'], excerpt: "The endpoint looked fine in development. Under load it made 200+ queries per request. Here's how I found it and fixed it." },
-  { slug: 'typescript-tips',   title: '3 TypeScript Patterns I Use Every Day',            date: '2025-07-05', readTime: '5 min read', tags: ['TypeScript'], excerpt: 'Not type gymnastics — just three patterns that actually reduce bugs in real codebases.' },
+  { slug: 'ai-for-health-innovation-hackathon', title: 'Building for Ethiopian Healthcare at the AI for Health Innovation Hackathon', date: '2026-11-12', readTime: '5 min read', tags: ['AI', 'Hackathon', 'Healthcare'], excerpt: 'Lessons from collaborating in a cross-functional team at BiT-BDU to tackle real local healthcare challenges under tight deadlines with mentorship from Alyah Innovation Hub and Iceaddis.' },
+  { slug: 'modern-web-frameworks-type-safe-stack', title: 'Leveling Up My Stack: Embracing TypeScript, Next.js, and Modern Node.js', date: '2026-10-25', readTime: '4 min read', tags: ['TypeScript', 'Next.js', 'Node.js'], excerpt: 'Moving beyond vanilla JavaScript into a modern, type-safe full-stack workflow—what I learned adopting TypeScript, Next.js, Tailwind CSS, and relational backends.' },
+  { slug: 'full-stack-summer-sprint', title: 'From Engineering Fundamentals to Full-Stack: How I Spent My Summer Shipping Apps', date: '2026-09-18', readTime: '4 min read', tags: ['Full-Stack', 'React', 'Node.js'], excerpt: 'What 37 hours and 368 lessons of intensive full-stack training taught me about moving from tutorials to deploying real React, Node.js, and PostgreSQL applications.' },
 ];
 
 const socials = [
@@ -189,7 +191,7 @@ export default function Home() {
         </div>
 
         <p className="mb-10 max-w-xl text-base text-zinc-500 sm:text-lg dark:text-zinc-400">
-          I craft fast, accessible web apps that people enjoy using — from pixel-perfect UIs to scalable back-end systems.
+          I craft fast and accessible web apps that people enjoy using from pixel-perfect UIs to scalable back-end systems.
         </p>
 
         {/* CTAs */}
@@ -197,7 +199,7 @@ export default function Home() {
           <a href="#projects" className="rounded-xl bg-hope-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-hope-500/30 transition-all hover:-translate-y-0.5 hover:bg-hope-500 active:translate-y-0">
             View My Work
           </a>
-          <a href="/resume.pdf" download className="flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold text-zinc-700 transition-all hover:-translate-y-0.5 hover:border-hope-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
+          <a href="/Biruh_Tesfa_Resume.pdf" download="Biruh_Tesfa_Resume.pdf" className="flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold text-zinc-700 transition-all hover:-translate-y-0.5 hover:border-hope-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
@@ -271,7 +273,7 @@ export default function Home() {
           <ScrollReveal>
             <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-hope-600 dark:text-hope-400">About Me</p>
           </ScrollReveal>
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
             <ScrollReveal direction="left" className="mx-auto lg:mx-0">
               <div className="relative h-52 w-48 shrink-0 overflow-hidden rounded-3xl border-4 border-white bg-hope-100 shadow-xl dark:border-zinc-800">
                 <Image
@@ -287,7 +289,7 @@ export default function Home() {
             <ScrollReveal direction="right" delay={100}>
               <h2 className="mb-4 text-3xl font-black tracking-tight sm:text-4xl">Who I Am</h2>
               <p className="mb-4 text-zinc-600 dark:text-zinc-300">
-                I&apos;m Biruh Tesfa — a full-stack developer based in Ethiopia with an engineering background and a focus on building fast, resilient web and mobile applications. From designing relational schemas in PostgreSQL and MySQL to shipping full-stack Next.js, React, and React Native apps, I build software that holds up under real-world use.
+                I&apos;m Biruh Tesfa, a full-stack developer based in Ethiopia with an engineering background and a focus on building fast, resilient web and mobile applications. From designing relational schemas in PostgreSQL and MySQL to shipping full-stack Next.js, React, and React Native apps, I build software that holds up under real-world use.
               </p>
               <p className="mb-6 text-zinc-600 dark:text-zinc-300">
                 My approach is grounded in clean architecture and practical intelligence: pairing type-safe TypeScript back ends and smooth authentication flows with applied AI features that make complex tools intuitive. Outside of shipping products, I actively contribute to open-source repositories and explore emerging developer workflows.
@@ -300,41 +302,42 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <a href="/resume.pdf" download className="inline-flex items-center gap-2 rounded-xl bg-hope-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-hope-500/30 transition-all hover:-translate-y-0.5 hover:bg-hope-500">
+              <a href="/Biruh_Tesfa_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-hope-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-hope-500/30 transition-all hover:-translate-y-0.5 hover:bg-hope-500">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 8 9 8 11"/>
                 </svg>
-                Download Resume
+                View Resume
               </a>
             </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* ══════ 4. EXPERIENCE ═══════════════════════════════ */}
-      <section id="experience" className="mx-auto w-full max-w-5xl px-6 py-24">
-        <ScrollReveal>
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-hope-600 dark:text-hope-400">Career</p>
-          <h2 className="mb-12 text-3xl font-black tracking-tight sm:text-4xl">Experience</h2>
-        </ScrollReveal>
-        <div className="relative ml-4 border-l-2 border-hope-200 pl-8 dark:border-hope-900">
-          {experience.map((job, i) => (
-            <ScrollReveal key={job.role} delay={i * 120} className="mb-10 last:mb-0">
-              <span className="absolute -left-[9px] mt-1.5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-hope-500 bg-[var(--background)] dark:bg-zinc-950" />
-              <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="mb-1 flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <h3 className="font-bold">{job.role}</h3>
-                    <p className="text-sm font-medium text-hope-600 dark:text-hope-400">{job.company}</p>
+      {SHOW_EXPERIENCE && (
+        <section id="experience" className="mx-auto w-full max-w-5xl px-6 py-24">
+          <ScrollReveal>
+            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-hope-600 dark:text-hope-400">Career</p>
+            <h2 className="mb-12 text-3xl font-black tracking-tight sm:text-4xl">Experience</h2>
+          </ScrollReveal>
+          <div className="relative ml-4 border-l-2 border-hope-200 pl-8 dark:border-hope-900">
+            {experience.map((job, i) => (
+              <ScrollReveal key={job.role} delay={i * 120} className="mb-10 last:mb-0">
+                <span className="absolute -left-[9px] mt-1.5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-hope-500 bg-[var(--background)] dark:bg-zinc-950" />
+                <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+                  <div className="mb-1 flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h3 className="font-bold">{job.role}</h3>
+                      <p className="text-sm font-medium text-hope-600 dark:text-hope-400">{job.company}</p>
+                    </div>
+                    <span className="rounded-full bg-hope-50 px-3 py-0.5 text-xs font-medium text-hope-700 dark:bg-hope-900/30 dark:text-hope-400">{job.period}</span>
                   </div>
-                  <span className="rounded-full bg-hope-50 px-3 py-0.5 text-xs font-medium text-hope-700 dark:bg-hope-900/30 dark:text-hope-400">{job.period}</span>
+                  <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">{job.desc}</p>
                 </div>
-                <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">{job.desc}</p>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
-      </section>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ══════ 5. GITHUB HEATMAP ═══════════════════════════ */}
       <section className="bg-hope-50/40 py-16 dark:bg-zinc-900/50">

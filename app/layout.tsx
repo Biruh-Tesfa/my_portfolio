@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import Header from '../components/Header';
+import faviconImage from '../lib/portfolio-favicon.webp';
 import './globals.css';
 
 /* ── Montenegrin Gothic One — headings & titles ── */
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   keywords: ['full-stack developer', 'React', 'Next.js', 'TypeScript', 'portfolio'],
   authors: [{ name: 'Biruh Tesfa' }],
   icons: {
-    icon: '/icon.svg',
+    icon: faviconImage.src,
   },
   openGraph: {
     title: 'Biruh Tesfa | Full-Stack Developer',

@@ -4,7 +4,10 @@ import Image from 'next/image';
 import { useState, useRef, useEffect } from 'react';
 import portraitImage from '../lib/photo_2026-11-25_20-08-50.jpg';
 
-interface Message { role: 'user' | 'assistant'; content: string; }
+interface Message {
+   role: 'user' | 'assistant';
+   content: string;
+   }
 
 const SUGGESTIONS = [
   'What projects have biruh built?',

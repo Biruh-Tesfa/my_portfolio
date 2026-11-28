@@ -35,7 +35,7 @@ export default function TypingText() {
     }
 
     if (deleting && displayed.length > 0) {
-      const t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 35);
+      const t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 30);
       return () => clearTimeout(t);
     }
 
