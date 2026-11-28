@@ -199,22 +199,24 @@ export default function Home() {
           <a href="#projects" className="rounded-xl bg-hope-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-hope-500/30 transition-all hover:-translate-y-0.5 hover:bg-hope-500 active:translate-y-0">
             View My Work
           </a>
-          <a href="/Biruh_Tesfa_Resume.pdf" download="Biruh_Tesfa_Resume.pdf" className="flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold text-zinc-700 transition-all hover:-translate-y-0.5 hover:border-hope-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            Download CV
-          </a>
+          <div className="relative flex items-center">
+            <a href="/Biruh_Tesfa_Resume.pdf" download="Biruh_Tesfa_Resume.pdf" className="flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-700 transition-all hover:-translate-y-0.5 hover:border-hope-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download CV
+            </a>
+            <a href="#projects" aria-label="Scroll to projects" className="absolute left-1/2 top-full mt-2 -translate-x-1/2 animate-bounce text-hope-400">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
+              </svg>
+            </a>
+          </div>
           <a href="#contact" className="rounded-xl border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold text-zinc-700 transition-all hover:-translate-y-0.5 hover:border-hope-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
             Get in Touch
           </a>
         </div>
 
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-hope-400">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-            <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
-          </svg>
-        </div>
       </section>
 
       {/* ══════ 2. PROJECTS ══════════════════════════════════ */}
