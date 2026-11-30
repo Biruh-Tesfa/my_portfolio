@@ -102,9 +102,9 @@ function projectOutcomeReply(message: string): string {
   return [
     'The verified project outcomes are:',
     '',
-    '1. **Face Detection App** - the deployed app opens with sign-in and registration options: https://face-detection-app-v3.vercel.app/',
-    '2. **Mobile Subscription Tracker** - the project demonstrates the subscription dashboard and expandable subscription details using sample data. Other tabs are still in development. Source: https://github.com/Biruh-Tesfa/trial.apk',
-    '3. **Biruh Tesfa Portfolio** - it provides one place to explore Biruh\'s work and contact him.',
+    '1. Face Detection App - the deployed app opens with sign-in and registration options: https://face-detection-app-v3.vercel.app/',
+    '2. Mobile Subscription Tracker - the project demonstrates the subscription dashboard and expandable subscription details using sample data. Other tabs are still in development. Source: https://github.com/Biruh-Tesfa/trial.apk',
+    '3. Biruh Tesfa Portfolio - it provides one place to explore Biruh\'s work and contact him.',
   ].join('\n');
 }
 
