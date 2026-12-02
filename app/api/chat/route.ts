@@ -23,6 +23,7 @@ Be concise, friendly, and professional. Only state facts listed below. If a visi
 --- PROFILE ---
 Name: Biruh Tesfa
 Role: Full-stack developer
+Location: Bahir Dar, Ethiopia
 Education: Software Engineering student at Bahir Dar University
 Portfolio focus: Fast, accessible web applications, from user interfaces to back-end systems.
 Availability: The portfolio says Biruh is available for work.

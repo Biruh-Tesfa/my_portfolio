@@ -173,8 +173,7 @@ export default function Home() {
           <div className="absolute left-0 top-1/2 h-[300px] w-[300px] -translate-y-1/2 rounded-full bg-hope-300/15 blur-[100px]" />
         </div>
 
-        {/* Available badge — mb reduced by ~5px (mb-4 instead of mb-6) */}
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-hope-200 bg-hope-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-hope-600 dark:border-hope-800 dark:bg-hope-900/30 dark:text-hope-400">
+        <div className="mb-0 inline-flex items-center gap-2 rounded-full border border-hope-200 bg-hope-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-hope-600 dark:border-hope-800 dark:bg-hope-900/30 dark:text-hope-400">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-hope-500" />
           Available for work
         </div>
@@ -291,7 +290,7 @@ export default function Home() {
             <ScrollReveal direction="right" delay={100}>
               <h2 className="mb-4 text-3xl font-black tracking-tight sm:text-4xl">Who I Am</h2>
               <p className="mb-4 text-zinc-600 dark:text-zinc-300">
-                I&apos;m Biruh Tesfa, a full-stack developer based in Ethiopia with an engineering background and a focus on building fast, resilient web and mobile applications. From designing relational schemas in PostgreSQL and MySQL to shipping full-stack Next.js, React, and React Native apps, I build software that holds up under real-world use.
+                I&apos;m Biruh Tesfa, a full-stack developer based in Bahir Dar, Ethiopia, with an engineering background and a focus on building fast, resilient web and mobile applications. From designing relational schemas in PostgreSQL and MySQL to shipping full-stack Next.js, React, and React Native apps, I build software that holds up under real-world use.
               </p>
               <p className="mb-6 text-zinc-600 dark:text-zinc-300">
                 My approach is grounded in clean architecture and practical intelligence: pairing type-safe TypeScript back ends and smooth authentication flows with applied AI features that make complex tools intuitive. Outside of shipping products, I actively contribute to open-source repositories and explore emerging developer workflows.
@@ -432,7 +431,7 @@ export default function Home() {
       </section>
 
       {/* ══════ 8. CONTACT ══════════════════════════════════ */}
-      <section id="contact" className="mx-auto w-full max-w-xl px-6 py-24">
+      <section id="contact" className="mx-auto w-full max-w-xl px-6 pb-0 pt-24">
         <ScrollReveal className="text-center">
           <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-hope-600 dark:text-hope-400">Contacts</p>
           <h2 className="mb-4 text-3xl font-black tracking-tight sm:text-4xl">Let&apos;s Work Together</h2>
@@ -477,6 +476,13 @@ export default function Home() {
               {s.icon}
             </a>
           ))}
+        </ScrollReveal>
+        <ScrollReveal delay={200} className="mt-5 flex items-center justify-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-300">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 text-hope-600 dark:text-hope-400" aria-hidden="true">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <span>Bahirdar, Ethiopia</span>
         </ScrollReveal>
       </section>
 
