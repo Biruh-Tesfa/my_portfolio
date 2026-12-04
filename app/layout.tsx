@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import Header from '../components/Header';
-import faviconImage from '../lib/portfolio-favicon.webp';
+import faviconImage from '../lib/portfolio-favicon.jpg';
 import './globals.css';
 
 /* ── Montenegrin Gothic One — headings & titles ── */

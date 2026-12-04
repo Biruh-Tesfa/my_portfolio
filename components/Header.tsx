@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import ThemeToggle from './ThemeToggle';
-import headerIcon from '../lib/1bcc2a6d-b066-4d74-a066-8dec61c098d0.webp';
+import headerIcon from '../lib/1bcc2a6d-b066-4d74-a066-8dec61c098d0.jpg';
 
 const navItems = [
   {
@@ -108,15 +108,15 @@ export default function Header() {
           <Link
             href="#introduction"
             onClick={() => setIsOpen(false)}
-            className="group flex items-center gap-2 font-bold tracking-tight"
+            className="flex items-center gap-2 font-bold tracking-tight"
           >
-            <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-white shadow transition-transform duration-200 group-hover:scale-110 sm:h-9 sm:w-9">
+            <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-white shadow sm:h-9 sm:w-9">
               <Image
                 src={headerIcon}
                 alt="Biruh Tesfa portfolio"
                 width={36}
                 height={36}
-                className="h-full w-full scale-[2.2] object-cover"
+                className="h-full w-full object-contain"
                 priority
               />
             </span>
